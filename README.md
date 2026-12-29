@@ -2,6 +2,20 @@
 
 Tripline is a React dashboard for the NYC TLC yellow and green taxi data in the local lakehouse.
 
+## Screenshots
+
+### Dashboard overview
+
+![Tripline dashboard showing summary metrics, hourly pickup demand, cross-borough routes on the taxi-zone map, fare revenue, and top pickup zones](docs/screenshots/dashboard.png)
+
+### Borough flows
+
+![Borough flows chart showing trip volumes between pickup and drop-off boroughs](docs/screenshots/borough-flows.png)
+
+### Top routes
+
+![Top routes table ranking pickup and drop-off taxi zone pairs by trip count](docs/screenshots/top-routes.png)
+
 ## Run
 
 Start the neighboring `lakehouse-catalog` stack and load `analytics.tlc_trips` and `analytics.tlc_taxi_zones` as described in its mobility analytics setup. The dashboard uses the stack's existing read-only DataFusion catalog credentials and Docker network.
