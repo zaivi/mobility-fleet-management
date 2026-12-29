@@ -1,0 +1,25 @@
+services:
+  dashboard:
+    image: ${DATAFUSION_IMAGE:-lakehouse-catalog-datafusion:latest}
+    entrypoint: ["python", "-u", "/dashboard/server.py"]
+    environment:
+      POLARIS_URI: http://polaris:8181/api/catalog
+      MINIO_CLIENT_ENDPOINT: http://minio:9000
+      PYTHONDONTWRITEBYTECODE: "1"
+    ports:
+      - "127.0.0.1:${DASHBOARD_PORT:-4173}:4173"
+    volumes:
+      - .:/dashboard:ro
+      - catalog-credentials:/credentials:ro
+    networks: [catalog]
+    read_only: true
+
+networks:
+  catalog:
+    external: true
+    name: ${LAKEHOUSE_PROJECT:-lakehouse-catalog}_default
+
+volumes:
+  catalog-credentials:
+    external: true
+    name: ${LAKEHOUSE_PROJECT:-lakehouse-catalog}_datafusion-credentials
